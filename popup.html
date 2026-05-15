@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maps Lead Extractor</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <div class="mark">M</div>
+      <div>
+        <h1>Maps Lead Extractor</h1>
+        <p id="status">Google Maps search pageで使えます</p>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label>
+        抽出範囲
+        <select id="extractMode">
+          <option value="auto" selected>できる範囲で全部</option>
+          <option value="quick">軽く確認</option>
+        </select>
+      </label>
+      <label>
+        待機 ms
+        <input id="delayMs" type="number" min="300" max="5000" step="100" value="1200">
+      </label>
+      <label class="check">
+        <input id="fetchWebsites" type="checkbox" checked>
+        Places APIでWebサイト補完
+      </label>
+    </section>
+
+    <section class="actions">
+      <button id="start">抽出開始</button>
+      <button id="stop" disabled>停止</button>
+      <button id="copy" disabled>シート貼付コピー</button>
+      <button id="download" disabled>Excel保存</button>
+    </section>
+    <button id="settings" class="settings">APIキー設定</button>
+
+    <section class="summary">
+      <strong id="count">0</strong>
+      <span>件</span>
+    </section>
+
+    <div id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>店名</th>
+            <th>評価</th>
+            <th>口コミ</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
